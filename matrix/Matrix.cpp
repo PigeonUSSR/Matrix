@@ -1,45 +1,51 @@
-﻿/***********************************
-* Автор: Прохоров В.В.             *
-* Дата: 20.10.2026                 *
-* Название: Обработка массивов     *
-* Вариант: 22                      *
-***********************************/
+/************************
+************************/
 
-#include <iostream>
+#include <iostream>;
 
 using namespace std;
 
 int main() {
-    const int maxSize = 5;
-    int comboStreak, bestComboStreak, bestLine;
-    int squareMatrix[maxSize][maxSize];
-    comboStreak = 0;
-    bestLine = 1;
-    bestComboStreak = 0;
+  const int maxSize = 5;
+  int comboStreak, bestComboStreak, bestRow;
+  int squareMatrix[maxSize][maxSize];
+  comboStreak = 0;
+  bestRow = 1;
+  bestComboStreak = 0;
 
-    cout << "Enter square matrix:";
-    for (int lineIndex = 0; lineIndex < maxSize; ++lineIndex) {
-        for (int columnIndex = 0; columnIndex < maxSize; ++columnIndex) {
-            cin >> squareMatrix[lineIndex][columnIndex];
-        }
-    }
-    for (int lineIndex = 0; lineIndex < maxSize; ++lineIndex) {
-        for (int columnIndex = 1; columnIndex < maxSize; ++columnIndex) {
-            if (squareMatrix[lineIndex][columnIndex] = squareMatrix[lineIndex][columnIndex - 1]) {
-                ++comboStreak;
-                if (comboStreak > bestComboStreak) {
-                    bestComboStreak = comboStreak;
-                    bestLine = lineIndex;
-                }
-            }
-            else {
-                comboStreak = 0;
-            }
-            
-        }
-    }
-    cout << "Best line;" << endl;
+  cout << "Enter square matrix:";
+  for (int rowIndex = 0; rowIndex < maxSize; ++rowIndex) {
     for (int columnIndex = 0; columnIndex < maxSize; ++columnIndex) {
-        cout << squareMatrix[bestLine][columnIndex] << " ";
+      cin >> squareMatrix[rowIndex][columnIndex];
     }
+  }
+
+  cout << "Matrix";
+  for (int rowIndex = 0; rowIndex < maxSize; ++rowIndex) {
+    for (int columnIndex = 0; columnIndex < maxSize; ++columnIndex) {
+      cout << squareMatrix[rowIndex][columnIndex] << ' ';
+    }
+    cout << '\n';
+  }
+
+  for (int rowIndex = 0; rowIndex < maxSize; ++rowIndex) {
+    for (int columnIndex = 1; columnIndex < maxSize; ++columnIndex) {
+      if (squareMatrix[rowIndex][columnIndex] = squareMatrix[rowIndex][columnIndex - 1]) {
+        ++comboStreak;
+        if (comboStreak > bestComboStreak) {
+          bestComboStreak = comboStreak;
+          bestRow = rowIndex;
+        }
+      }
+      else {
+        comboStreak = 0;
+      }
+
+    }
+  }
+
+  cout << "Best row" << endl;
+  for (int columnIndex = 0; columnIndex < maxSize; ++columnIndex) {
+    cout << squareMatrix[bestRow][columnIndex] << " ";
+  }
 }
